@@ -1,0 +1,24 @@
+version: "3.9"
+
+# Prerequisites:
+#   git clone https://github.com/Signbank/Global-signbank.git repo
+# Then:
+#   docker compose up --build
+#   open http://localhost:8000   (admin / admin)
+
+services:
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./repo:/app/repo
+      - ./writable:/app/writable
+    environment:
+      DJANGO_SETTINGS_MODULE: signbank.settings.docker_settings
+      PYTHONUNBUFFERED: "1"
+      # Dataset
+      DEFAULT_DATASET: "Your dataset"
+      DEFAULT_DATASET_ACRONYM: "YDS"
+      DEFAULT_DATASET_PK: "1"
+      DEFAULT_DATASET_LANGUAGE_ID: "1"
